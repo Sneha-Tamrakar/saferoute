@@ -1,0 +1,3072 @@
+/* ==========================================================================
+   SafeRoute – Dark-Glass UI Design System
+   Theme: Midnight Navy (#0b1120) + Frosted Glass + Semantic Safety Palette
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #0b1120;
+  --bg-elevated: rgba(15, 23, 42, 0.88);
+  --glass-bg: rgba(30, 41, 59, 0.78);
+  --glass-bg-strong: rgba(15, 23, 42, 0.92);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(255, 255, 255, 0.24);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.16);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.16);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-card: 0 18px 42px rgba(2, 6, 23, 0.55);
+  --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070c18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+  border: 2px solid #070c18;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.09), transparent 36%),
+    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(239, 68, 68, 0.06), transparent 40%);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  font-size: 0.85em;
+  color: var(--cyan);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Utility Text Colors */
+.text-emerald {
+  color: var(--emerald);
+}
+.text-amber {
+  color: var(--amber);
+}
+.text-red {
+  color: var(--red);
+}
+.text-cyan {
+  color: var(--cyan);
+}
+
+/* Frosted Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-sm {
+  padding: 0.48rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.btn-lg {
+  padding: 0.86rem 1.5rem;
+  font-size: 0.98rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #03150e;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #f8fafc;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+}
+
+.btn-emerald-outline {
+  background: var(--emerald-soft);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.btn-emerald-outline.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #03150e;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+}
+
+.btn-cyan {
+  background: var(--cyan-soft);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.btn-cyan:hover {
+  background: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-sos-ghost {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.btn-sos-outline {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.btn-sos {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.95rem 1.5rem;
+  animation: sosPulse 2s infinite;
+}
+
+@keyframes sosPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* ==========================================================================
+   Sticky Glass Navbar
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 17, 32, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.28rem;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22));
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: var(--emerald);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+.brand-accent {
+  color: var(--emerald);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: 68px 0 60px;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, 100vw);
+  height: 460px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  color: #a7f3d0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+  animation: dotPulse 1.8s infinite;
+  flex-shrink: 0;
+}
+
+.pulse-dot.cyan {
+  background: var(--cyan);
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
+}
+
+@keyframes dotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+.text-gradient {
+  background: linear-gradient(95deg, #10b981, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin-bottom: 26px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-preview {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-preview:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.preview-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.status-safe {
+  background: var(--emerald-soft);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.preview-route-title {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preview-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.preview-metric {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-label {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.metric-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Sections & Headers
+   ========================================================================== */
+.section {
+  padding: 72px 0;
+}
+
+.section-alt {
+  background: rgba(15, 23, 42, 0.42);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 34px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin-bottom: 10px;
+}
+
+.eyebrow-red {
+  color: #fca5a5;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Controls, Forms & Pills
+   ========================================================================== */
+.controls-card {
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  padding: 0.68rem 0.9rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.form-control option {
+  background: #0f172a;
+  color: var(--text-primary);
+}
+
+.time-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.66rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.pill-btn:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: var(--text-primary);
+}
+
+.pill-btn.active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--emerald);
+  color: #a7f3d0;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
+}
+
+.pill-btn.active[data-time="Late Night"] {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: var(--amber);
+  color: #fde68a;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.26);
+}
+
+.controls-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inline-alert {
+  margin-top: 14px;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.alert-info {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
+}
+
+/* ==========================================================================
+   Leaflet Map Container & Floating Glass Legend
+   ========================================================================== */
+.map-shell {
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.map-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.map-hint {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.walk-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.map-container {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#map {
+  height: 460px;
+  width: 100%;
+  background: #0f172a;
+  z-index: 1;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 500;
+  padding: 12px 14px;
+  min-width: 210px;
+  background: rgba(15, 23, 42, 0.86);
+}
+
+.legend-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 2px 0;
+}
+
+.legend-line {
+  width: 20px;
+  height: 4px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.line-green {
+  background: var(--emerald);
+}
+.line-amber {
+  background: var(--amber);
+}
+.line-red {
+  background: var(--red);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-green {
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+.dot-red {
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+.dot-cyan {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* Custom Map Markers (DivIcons) */
+.gps-pulse-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
+  animation: gpsPulse 1.7s infinite;
+}
+
+@keyframes gpsPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+.walker-marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #10b981);
+  border: 2px solid #fff;
+  color: #06141f;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.75);
+}
+
+.endpoint-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.endpoint-start {
+  background: #0284c7;
+}
+.endpoint-end {
+  background: #059669;
+}
+
+.custom-pin-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.7rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark-Glass Leaflet Popup Overrides */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  min-width: 205px;
+}
+
+.popup-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.popup-meta {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.popup-note {
+  color: #e2e8f0;
+  margin-bottom: 10px;
+}
+
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.popup-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.popup-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.popup-btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.popup-btn-green {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+
+/* ==========================================================================
+   Route Comparison Cards
+   ========================================================================== */
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.route-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.route-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--glass-border-hover);
+}
+
+.route-card.route-safest {
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.route-card.route-balanced {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.route-card.route-risky {
+  border-color: rgba(239, 68, 68, 0.38);
+}
+
+.route-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.route-tier {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.score-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.score-btn:hover {
+  transform: scale(1.04);
+  border-color: var(--cyan);
+}
+
+.score-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+.score-cap {
+  font-size: 0.67rem;
+  color: var(--text-secondary);
+}
+
+.route-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.route-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.safety-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag-good {
+  background: var(--emerald-soft);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.tag-warn {
+  background: var(--amber-soft);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.tag-risk {
+  background: var(--red-soft);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.route-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--cyan);
+}
+
+/* ==========================================================================
+   How It Works
+   ========================================================================== */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.how-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.how-card:hover {
+  transform: translateY(-4px);
+}
+
+.how-card h3 {
+  font-size: 1.12rem;
+}
+
+.how-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.how-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.icon-emerald {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.icon-cyan {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.icon-red {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* ==========================================================================
+   Community Reports & JSON Sync (#community)
+   ========================================================================== */
+.community-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.community-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-card {
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.panel-header h3 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.badge-red {
+  background: var(--red-soft);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.login-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-note {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.sync-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.feed-sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.feed-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background: var(--cyan-soft);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+}
+
+.report-card.is-fixed {
+  border-color: rgba(16, 185, 129, 0.48);
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), rgba(30, 41, 59, 0.78));
+}
+
+.report-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.report-location {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.report-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.report-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.report-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.report-btn {
+  flex: 1 1 auto;
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition);
+}
+
+.report-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.report-btn.btn-resolve:hover,
+.report-btn.btn-resolve.done {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #a7f3d0;
+}
+
+/* ==========================================================================
+   SOS Hub (#sos)
+   ========================================================================== */
+.sos-hub-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sos-timer-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timer-display-box {
+  background: rgba(11, 17, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.timer-readout {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
+.timer-route-caption {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin: 6px 0 14px;
+}
+
+.timer-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.timer-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--cyan));
+  border-radius: 999px;
+  transition: width 0.35s linear;
+}
+
+.timer-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.preset-btn {
+  padding: 0.55rem 0.5rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.74);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.preset-btn.active,
+.preset-btn:hover {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: #e0f2fe;
+}
+
+.timer-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sos-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sos-helper-text {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.sos-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-inputs-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contacts-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-phone {
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+.icon-delete-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  cursor: pointer;
+}
+
+.icon-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.helplines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.helpline-card {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+.helpline-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
+.helpline-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.helpline-women .helpline-icon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.helpline-number {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.helpline-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.helpline-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 12, 24, 0.85);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(2, 6, 23, 0.76);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+  background: var(--glass-bg-strong);
+}
+
+.modal-sos {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.modal-header {
+  margin-bottom: 18px;
+  padding-right: 28px;
+}
+
+.modal-header h2 {
+  font-size: 1.35rem;
+  margin-top: 6px;
+}
+
+.modal-sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.demo-login-btn {
+  margin-bottom: 14px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-bottom: 14px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  padding: 0.55rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: #e0f2fe;
+}
+
+/* Score Breakdown Modal Items */
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.breakdown-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.breakdown-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* SOS Modal Specifics */
+.sos-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sos-textarea {
+  resize: none;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.sos-map-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.sos-map-link-row a {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.sos-fallback-note {
+  font-size: 0.78rem;
+  color: #fde68a;
+  margin-top: 4px;
+}
+
+.sos-dispatch-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.sos-helpline-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 40px));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  box-shadow: var(--shadow-card);
+  animation: slideInToast 0.25s ease-out;
+}
+
+.toast.toast-success {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.toast.toast-danger {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Media Queries (Tablet 768px & Mobile 375px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .routes-grid,
+  .how-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .community-layout,
+  .sos-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .mobile-menu-btn {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px 18px;
+    background: rgba(11, 17, 32, 0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .form-grid,
+  .routes-grid,
+  .how-grid,
+  .reports-grid,
+  .helplines-grid,
+  .contact-inputs-row,
+  .timer-controls,
+  .sos-dispatch-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-presets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .map-legend {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .brand-text {
+    font-size: 1.1rem;
+  }
+
+  .user-greeting span {
+    max-width: 84px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .preview-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .time-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .toolbar-left,
+  .toolbar-right,
+  .toolbar-left .btn,
+  .toolbar-right .btn {
+    width: 100%;
+  }
+}
+/* ===== Premium UI Polish (Safe Override) ===== */
+
+/* 1. Ambient Depth Background */
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.10), transparent 42%),
+    #0b1120 !important;
+}
+
+/* 2. Refined Glass Cards with Top Light Edge */
+.card, .route-card, .report-card, .sos-card, .glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.route-card:hover, .report-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* 3. Blend OSM Map with Dark Theme (Route Lines Stay Vibrant) */
+.leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.08) saturate(0.85);
+}
+
+/* 4. Crisp Non-Jittering Numbers for Timer & Scores */
+#timer-display, .timer-display, .score-value, .route-score {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Cleaner Focus Glow on Primary Buttons */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+/* Proper Dark-Mode Map Effect */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) !important;
+}
+/* ===== SafeRoute Pro UI Upgrade ===== */
+
+/* 1. Smooth Scroll & Crisp Font Rendering */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.12), transparent 38%),
+    #0b1120 !important;
+}
+
+/* 2. Frosted Sticky Navbar Polish */
+header, nav, .navbar {
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. Sleek Dark-Mode Leaflet Map */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(85%) !important;
+}
+
+/* 4. Glowing Premium Primary Buttons */
+button {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+button:active {
+  transform: scale(0.98);
+}
+
+/* 5. Pulsing Red Halo on SOS Button */
+#trigger-sos-btn, .btn-sos, .sos-btn {
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+  animation: sosPulse 2s infinite;
+}
+@keyframes sosPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* 6. Clean Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+/* ===== SafeRoute Light Mode — Pro Hierarchy & Bug Fix ===== */
+body.light-theme {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(5, 150, 105, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(2, 132, 199, 0.07), transparent 40%),
+    #edf2f7 !important;
+  color: #0f172a !important;
+}
+
+/* Navbar */
+body.light-theme header,
+body.light-theme nav,
+body.light-theme .navbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+body.light-theme nav a {
+  color: #334155 !important;
+  font-weight: 500;
+}
+body.light-theme nav a.active,
+body.light-theme nav a:hover {
+  color: #059669 !important;
+}
+
+/* Main Cards & Containers (Always Clean White, Never Red) */
+body.light-theme section[id="sos"] .card,
+body.light-theme section[id="sos"] > div > div,
+body.light-theme .card,
+body.light-theme .glass-card,
+body.light-theme .hero-card,
+body.light-theme .report-card,
+body.light-theme .route-card,
+body.light-theme .sos-card,
+body.light-theme .sos-panel,
+body.light-theme [class*="panel"],
+body.light-theme [class*="preview"],
+body.light-theme [class*="legend"],
+body.light-theme [class*="modal"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  border: 1px solid #dbe3ec !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Route Cards — Clear Color-Coded Hierarchy */
+body.light-theme .route-card:nth-child(1) {
+  border-top: 4px solid #059669 !important;
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 30%) !important;
+}
+body.light-theme .route-card:nth-child(2) {
+  border-top: 4px solid #d97706 !important;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 30%) !important;
+}
+body.light-theme .route-card:nth-child(3) {
+  border-top: 4px solid #dc2626 !important;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 30%) !important;
+}
+
+/* Small Boxes, Score Badges & Trusted Contact Empty State */
+body.light-theme .score-badge,
+body.light-theme [class*="score"],
+body.light-theme [class*="badge"],
+body.light-theme [class*="chip"],
+body.light-theme [class*="pill"],
+body.light-theme [class*="tag"],
+body.light-theme [class*="empty"],
+body.light-theme .contact-list,
+body.light-theme #trusted-contacts-list {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Route Score Badges Color Coding */
+body.light-theme .route-card:nth-child(1) [class*="score"] {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+body.light-theme .route-card:nth-child(2) [class*="score"] {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fcd34d !important;
+}
+body.light-theme .route-card:nth-child(3) [class*="score"] {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+/* Inputs & Dropdowns */
+body.light-theme select,
+body.light-theme input,
+body.light-theme textarea {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+body.light-theme select:focus,
+body.light-theme input:focus,
+body.light-theme textarea:focus {
+  background: #ffffff !important;
+  border-color: #059669 !important;
+  outline: none;
+}
+
+/* Secondary & Default Buttons */
+body.light-theme button:not(#theme-toggle):not(.active):not(.btn-primary):not(#find-route-btn):not(#analyze-btn):not(#trigger-sos-btn):not(.btn-danger) {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Primary Buttons (Emerald — Eye Catcher) */
+body.light-theme .btn-primary,
+body.light-theme #find-route-btn,
+body.light-theme #analyze-btn,
+body.light-theme button[type="submit"] {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: 1px solid #059669 !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24) !important;
+}
+
+/* Active Pills (Morning/Evening/Late Night, 5 Mins, All) */
+body.light-theme button.active {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #0f766e !important;
+}
+
+/* SIRF SOS Action Buttons ko Red Rakhein (Cards ko nahi!) */
+body.light-theme #trigger-sos-btn,
+body.light-theme .btn-danger,
+body.light-theme a[href="#sos"].btn,
+body.light-theme button.sos-btn,
+body.light-theme button.btn-sos {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #dc2626 !important;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28) !important;
+}
+
+/* Headings & Readable Subtext */
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4,
+body.light-theme strong,
+body.light-theme b {
+  color: #0f172a !important;
+}
+body.light-theme p,
+body.light-theme label,
+body.light-theme small,
+body.light-theme li {
+  color: #475569 !important;
+}
+
+/* Primary, Active & SOS Buttons ke andar ka text hamesha White */
+body.light-theme .btn-primary *,
+body.light-theme button[type="submit"] *,
+body.light-theme button.active *,
+body.light-theme #trigger-sos-btn *,
+body.light-theme .btn-danger *,
+body.light-theme button.sos-btn *,
+body.light-theme button.btn-sos * {
+  color: #ffffff !important;
+}
+
+/* Crisp Daylight Leaflet Map */
+body.light-theme .leaflet-tile-pane {
+  filter: saturate(105%) contrast(102%) !important;
+}
+body.light-theme #map,
+body.light-theme .leaflet-container {
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+/* ===== Smooth Global Theme Transition ===== */
+body,
+header,
+nav,
+.navbar,
+[class*="card"],
+[class*="panel"],
+button,
+input,
+select {
+  transition: background-color 0.35s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Sleek Theme Toggle Button (Dark Mode Default) ===== */
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+#theme-toggle .theme-icon {
+  font-size: 15px;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.35s ease;
+}
+
+#theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(16, 185, 129, 0.65);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
+}
+
+#theme-toggle:hover .theme-icon {
+  transform: rotate(-18deg) scale(1.1);
+}
+
+/* Light Mode mein Button Look */
+body.light-theme #theme-toggle {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-theme #theme-toggle:hover {
+  border-color: #059669 !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.18) !important;
+}
+/* ===== Light Mode Patch: Navbar, Hero, Map Legend, Footer & Score Breakdown ===== */
+
+/* 1. Navbar: "Hi, Sneha" aur Logout area */
+body.light-theme #auth-area,
+body.light-theme #auth-area span,
+body.light-theme .auth-area,
+body.light-theme .auth-area span,
+body.light-theme .nav-actions span {
+  color: #0f172a !important;
+}
+
+body.light-theme #auth-area button,
+body.light-theme .auth-area button {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* 2. Hero "Default Active Corridor" Card ke andar ke saare text aur bottom button */
+body.light-theme .hero-card *,
+body.light-theme [class*="preview"] *,
+body.light-theme [class*="corridor"] * {
+  color: #0f172a !important;
+}
+
+body.light-theme .hero-card a,
+body.light-theme [class*="preview"] a,
+body.light-theme [class*="preview"] button {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* 3. Map Legend (Route & Pin Legend) ke Labels aur Dots clearly dikhein */
+body.light-theme .map-legend,
+body.light-theme [class*="legend"] {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
+}
+
+body.light-theme [class*="legend"] span,
+body.light-theme [class*="legend"] div,
+body.light-theme [class*="legend"] p,
+body.light-theme [class*="legend"] h4 {
+  color: #0f172a !important;
+}
+
+/* Legend ke color lines/dots ko white hone se bachayein */
+body.light-theme [class*="legend"] [class*="dot"],
+body.light-theme [class*="legend"] [class*="line"],
+body.light-theme [class*="legend"] [class*="swatch"],
+body.light-theme [class*="legend"] i {
+  background-color: revert !important;
+  border-color: revert !important;
+}
+
+/* 4. Score Breakdown Popup / Modal / Drawer (jab "out of 10" par click karein) */
+body.light-theme [class*="breakdown"],
+body.light-theme [class*="modal"] > div,
+body.light-theme [class*="tooltip"],
+body.light-theme [class*="popover"],
+body.light-theme [class*="dialog"] {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16) !important;
+}
+
+body.light-theme [class*="breakdown"] *,
+body.light-theme [class*="modal"] *,
+body.light-theme [class*="tooltip"] *,
+body.light-theme [class*="dialog"] * {
+  color: #0f172a !important;
+}
+
+/* 5. Footer ("Built by Sneha") Clearly Visible */
+body.light-theme footer,
+body.light-theme .footer {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-top: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme footer *,
+body.light-theme .footer * {
+  color: #1e293b !important;
+}
+
+body.light-theme footer a,
+body.light-theme .footer a {
+  color: #059669 !important;
+  font-weight: 600;
+}
+/* ===== 1. Route & Pin Legend Colors Restore ===== */
+body.light-theme .legend-line,
+body.light-theme .legend-dot,
+body.light-theme [class*="legend"] [class*="line"],
+body.light-theme [class*="legend"] [class*="dot"] {
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+
+/* Route lines (Safe, Balanced, Risk) */
+body.light-theme [class*="legend"] > div:nth-of-type(1) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(1) > span:first-child {
+  background: #10b981 !important;
+}
+body.light-theme [class*="legend"] > div:nth-of-type(2) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(2) > span:first-child {
+  background: #f59e0b !important;
+}
+body.light-theme [class*="legend"] > div:nth-of-type(3) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(3) > span:first-child {
+  background: #ef4444 !important;
+}
+
+/* Pin dots (Working Light, Broken Light, 24x7 Shop/Guard/GPS) */
+body.light-theme [class*="legend"] > div:nth-of-type(4) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(4) > span:first-child {
+  background: #eab308 !important;
+}
+body.light-theme [class*="legend"] > div:nth-of-type(5) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(5) > span:first-child {
+  background: #ef4444 !important;
+}
+body.light-theme [class*="legend"] > div:nth-of-type(6) span:first-child,
+body.light-theme [class*="legend"] .legend-item:nth-child(6) > span:first-child {
+  background: #0284c7 !important;
+}
+
+/* ===== 2. Safe Walk Timer ("00:10") Box Fix ===== */
+body.light-theme #sos [id*="timer"],
+body.light-theme #sos [class*="timer-display"],
+body.light-theme #sos [class*="countdown"] {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+body.light-theme #sos [id*="timer"] *,
+body.light-theme #sos [class*="timer-display"] *,
+body.light-theme #sos [class*="countdown"] * {
+  color: #0f172a !important;
+}
+
+/* ===== 3. Save Trusted Contact ke neeche wala Empty Box Fix ===== */
+body.light-theme #sos [id*="contact-list"],
+body.light-theme #sos [class*="contact-list"],
+body.light-theme #sos [class*="empty"],
+body.light-theme #sos [class*="trusted-list"] {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  border: 1.5px dashed #94a3b8 !important;
+}
+body.light-theme #sos [id*="contact-list"] *,
+body.light-theme #sos [class*="contact-list"] *,
+body.light-theme #sos [class*="empty"] * {
+  color: #334155 !important;
+}
+/* ===== EXACT SELECTOR LIGHT MODE FIX ===== */
+
+/* 1. Map Legend — Route Lines & Pin Dots ke real colors restore */
+body.light-theme .map-legend.glass-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14) !important;
+}
+body.light-theme .map-legend .legend-title,
+body.light-theme .map-legend .legend-list li,
+body.light-theme .map-legend .legend-list span:not(.legend-line):not(.legend-dot) {
+  color: #0f172a !important;
+}
+body.light-theme .map-legend .legend-line {
+  background-image: none !important;
+  border: none !important;
+  opacity: 1 !important;
+}
+body.light-theme .map-legend .legend-line.line-green {
+  background: #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5) !important;
+}
+body.light-theme .map-legend .legend-line.line-amber {
+  background: #f59e0b !important;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5) !important;
+}
+body.light-theme .map-legend .legend-line.line-red {
+  background: #ef4444 !important;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5) !important;
+}
+/* Pin dots (divider ke neeche wale 3 dots) */
+body.light-theme .map-legend .legend-dot,
+body.light-theme .map-legend .legend-list li:nth-of-type(4) span:first-child {
+  background: #eab308 !important;
+  border: 2px solid #ca8a04 !important;
+}
+body.light-theme .map-legend .legend-list li:nth-of-type(5) span:first-child {
+  background: #ef4444 !important;
+  border: 2px solid #dc2626 !important;
+}
+body.light-theme .map-legend .legend-list li:nth-of-type(6) span:first-child {
+  background: #0284c7 !important;
+  border: 2px solid #0369a1 !important;
+}
+
+/* 2. Section Alt ("How It Works" & "SOS Hub") — Background se pop karein */
+body.light-theme section.section-alt {
+  background: #e2e8f0 !important;
+  border-top: 1px solid #cbd5e1 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+body.light-theme #how-it-works .how-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+body.light-theme #how-it-works .how-card h3 {
+  color: #0f172a !important;
+}
+body.light-theme #how-it-works .how-card p {
+  color: #334155 !important;
+}
+body.light-theme .how-icon.icon-emerald {
+  background: #d1fae5 !important;
+  color: #059669 !important;
+}
+body.light-theme .how-icon.icon-cyan {
+  background: #e0f2fe !important;
+  color: #0284c7 !important;
+}
+body.light-theme .how-icon.icon-red {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+/* 3. "Emergency Response & Check-In Hub" Eyebrow Pill Fix */
+body.light-theme #sos .section-eyebrow.eyebrow-red {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fca5a5 !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  width: fit-content !important;
+}
+body.light-theme #sos .section-eyebrow.eyebrow-red i {
+  color: #dc2626 !important;
+}
+
+/* 4. Safe Walk Timer Card & "05:00" Display Box Fix */
+body.light-theme .sos-timer-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top: 4px solid #0284c7 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+body.light-theme .timer-display-box {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+body.light-theme #timer-display.timer-readout {
+  color: #0f172a !important;
+}
+body.light-theme #timer-route-caption.timer-route-caption {
+  color: #475569 !important;
+}
+body.light-theme .timer-progress-track {
+  background: #cbd5e1 !important;
+}
+body.light-theme #timer-progress-bar.timer-progress-fill {
+  background: #0284c7 !important;
+}
+body.light-theme #timer-state-pill.badge-pill {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Timer Presets & Controls */
+body.light-theme .timer-presets .preset-btn {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+body.light-theme .timer-presets .preset-btn.active {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+}
+body.light-theme #start-timer-btn.btn-cyan {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+}
+body.light-theme #checkin-safe-btn.btn-emerald {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+}
+body.light-theme #trigger-sos-btn.btn-sos {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+body.light-theme #download-pass-btn.btn-outline {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #94a3b8 !important;
+}
+body.light-theme .instant-sos-box,
+body.light-theme .trip-pass-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 5. Right Column — Trusted Contacts Empty Box & Helplines */
+body.light-theme .sos-right-col .glass-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07) !important;
+}
+body.light-theme .sos-right-col .empty-state,
+body.light-theme .sos-right-col [id*="contact"] > div,
+body.light-theme .sos-right-col ul:empty,
+body.light-theme .sos-right-col p {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+/* ===== Final Polish: Trusted Contact Box, Route Meta Bar & Hero Card ===== */
+
+/* 1. Save Trusted Contact ke neeche wala Dark Blue Empty Box */
+body.light-theme .sos-right-col .glass-card > div:last-child,
+body.light-theme .sos-right-col ul,
+body.light-theme .sos-right-col [class*="contacts-list"],
+body.light-theme .sos-right-col [class*="empty"] {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1.5px dashed #94a3b8 !important;
+  border-radius: 10px !important;
+}
+body.light-theme .sos-right-col .glass-card > div:last-child *,
+body.light-theme .sos-right-col ul *,
+body.light-theme .sos-right-col [class*="contacts-list"] * {
+  color: #334155 !important;
+}
+
+/* 2. Route Cards ke andar ki Dark Blue Meta Strip (10.77 km • 129 mins • Evening) */
+body.light-theme .route-card > div:nth-child(3),
+body.light-theme .route-card [class*="meta"] {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+body.light-theme .route-card > div:nth-child(3) *,
+body.light-theme .route-card [class*="meta"] * {
+  color: #1e293b !important;
+}
+
+/* 3. "Default Active Corridor" Hero Card — Attractive Color & Hierarchy */
+body.light-theme .hero-card {
+  background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 48%, #f0f9ff 100%) !important;
+  border: 1.5px solid #a7f3d0 !important;
+  border-top: 4px solid #059669 !important;
+  box-shadow: 0 16px 36px rgba(5, 150, 105, 0.12) !important;
+}
+
+/* "Safest Route Active" pill badge */
+body.light-theme .hero-card > div:first-child > *:last-child {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Hero Card Score Boxes (9.2/10 Green, 3.1/10 Red, 3 Blue) */
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(1) {
+  background: #ecfdf5 !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(1) strong {
+  color: #059669 !important;
+}
+
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(2) {
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(2) strong {
+  color: #dc2626 !important;
+}
+
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(3) {
+  background: #f0f9ff !important;
+  border: 1px solid #bae6fd !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-card > div:nth-last-child(2) > div:nth-child(3) strong {
+  color: #0284c7 !important;
+}
+
+/* "Inspect Interactive Map & Routes" bottom button */
+body.light-theme .hero-card > a:last-child,
+body.light-theme .hero-card > button:last-child {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25) !important;
+}
+body.light-theme .hero-card > a:last-child *,
+body.light-theme .hero-card > button:last-child * {
+  color: #ffffff !important;
+}
+/* ===== EXACT 3-BUG FINAL FIX (Verified from DevTools) ===== */
+
+/* 1. Trusted Contacts Dark Blue Empty Box (.contact-item) */
+body.light-theme #trusted-contacts-list,
+body.light-theme #trusted-contacts-list .contact-item {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1.5px dashed #94a3b8 !important;
+  border-radius: 10px !important;
+}
+body.light-theme #trusted-contacts-list .contact-item * {
+  color: #334155 !important;
+}
+
+/* 2. Route Cards ki Distance / Time Dark Strip (.route-stats) */
+body.light-theme .route-card .route-stats {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+}
+body.light-theme .route-card .route-stats span,
+body.light-theme .route-card .route-stats i {
+  color: #1e293b !important;
+}
+body.light-theme .route-card.route-safest .route-stats {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+body.light-theme .route-card.route-balanced .route-stats {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+body.light-theme .route-card.route-risky .route-stats {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+
+/* 3. "Default Active Corridor" Hero Card (.hero-preview) — Colorful & Polished */
+body.light-theme .hero-preview.glass-card {
+  background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 48%, #f0f9ff 100%) !important;
+  border: 1.5px solid #a7f3d0 !important;
+  border-top: 4px solid #059669 !important;
+  box-shadow: 0 18px 40px rgba(5, 150, 105, 0.14) !important;
+}
+
+/* Top Badges */
+body.light-theme .hero-preview .preview-tag {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+body.light-theme .hero-preview .status-pill.status-safe {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Title & Description */
+body.light-theme .hero-preview .preview-route-title {
+  color: #0f172a !important;
+}
+body.light-theme .hero-preview .preview-desc {
+  color: #475569 !important;
+}
+
+/* 3 Color-Coded Metric Boxes */
+body.light-theme .hero-preview .preview-metrics .preview-metric:nth-child(1) {
+  background: #ecfdf5 !important;
+  border: 1.5px solid #a7f3d0 !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-preview #hero-safe-score {
+  color: #059669 !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme .hero-preview .preview-metrics .preview-metric:nth-child(2) {
+  background: #fef2f2 !important;
+  border: 1.5px solid #fecaca !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-preview #hero-risk-score {
+  color: #dc2626 !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme .hero-preview .preview-metrics .preview-metric:nth-child(3) {
+  background: #f0f9ff !important;
+  border: 1.5px solid #bae6fd !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+}
+body.light-theme .hero-preview #hero-pins-count {
+  color: #0284c7 !important;
+  font-weight: 700 !important;
+}
+
+/* Bottom "Inspect Interactive Map & Routes" Button */
+body.light-theme .hero-preview .preview-actions a.btn {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25) !important;
+}
+body.light-theme .hero-preview .preview-actions a.btn * {
+  color: #ffffff !important;
+}
+/* ===== SOS Header Box & Trusted Contacts Matching Style ===== */
+
+/* 1. Trusted Contacts Card — bilkul Safe Walk Countdown Timer jaisa blue top border */
+body.light-theme #sos .sos-right-col .glass-card.panel-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top: 4px solid #0284c7 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 2. "Safe Walk Timer & Instant SOS Hub" Header Box — soft gradient highlight */
+body.light-theme #sos .section-header {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 55%, #f0f9ff 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 4px solid #dc2626 !important;
+  border-radius: 14px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-theme #sos .section-header .section-title {
+  color: #0f172a !important;
+}
+
+body.light-theme #sos .section-header .section-subtitle {
+  color: #475569 !important;
+}
+/* ===== How It Works & Community Reports — Attractive Light Mode ===== */
+
+/* 1. "How SafeRoute Protects Every Step" Header Box */
+body.light-theme #how-it-works .section-header {
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 4px solid #059669 !important;
+  border-radius: 14px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-theme #how-it-works .section-eyebrow {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+}
+
+/* 3 How-It-Works Cards — Color-Coded Top Bars & Subtle Tints */
+body.light-theme #how-it-works .how-grid .how-card:nth-child(1) {
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 35%) !important;
+  border: 1px solid #a7f3d0 !important;
+  border-top: 4px solid #059669 !important;
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.09) !important;
+}
+
+body.light-theme #how-it-works .how-grid .how-card:nth-child(2) {
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 35%) !important;
+  border: 1px solid #bae6fd !important;
+  border-top: 4px solid #0284c7 !important;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.09) !important;
+}
+
+body.light-theme #how-it-works .how-grid .how-card:nth-child(3) {
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 35%) !important;
+  border: 1px solid #fecdd3 !important;
+  border-top: 4px solid #e11d48 !important;
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.09) !important;
+}
+
+/* 2. "Community Reports & Safety Sync" Header Box */
+body.light-theme #community .section-header {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #ecfdf5 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 4px solid #0284c7 !important;
+  border-radius: 14px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-theme #community .section-eyebrow {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+}
+
+/* Community Spot Reporter Form Card */
+body.light-theme #community .community-sidebar .glass-card.panel-card {
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 28%) !important;
+  border: 1px solid #a7f3d0 !important;
+  border-top: 4px solid #059669 !important;
+  box-shadow: 0 12px 26px rgba(5, 150, 105, 0.08) !important;
+}
+
+/* Live Community Feed Cards */
+body.light-theme #community .report-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top: 3px solid #0284c7 !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.light-theme #community .report-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10) !important;
+}
+/* ===== Quick Wow-Factor Polish (Zero Risk) ===== */
+
+/* Smooth scrolling jab navbar links par click karein */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Cards par subtle hover lift */
+.route-card,
+.how-card,
+.report-card,
+.hero-preview {
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.route-card:hover,
+.how-card:hover,
+.report-card:hover {
+  transform: translateY(-4px) !important;
+}
+
+/* "Safest Route Active" pill par live blinking pulse */
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.status-pill.status-safe {
+  animation: livePulse 2s infinite;
+}

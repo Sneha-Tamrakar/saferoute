@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoute – Community-Verified Safe Walk &amp; Lighting Navigator</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Leaflet.js OpenStreetMap CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Frosted Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="SafeRoute Home">
+        <span class="brand-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <span class="brand-text">Safe<span class="brand-accent">Route</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#explore" class="nav-link">Explore Map</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#community" class="nav-link">Community Reports</a>
+        <a href="#sos" class="nav-link">SOS Hub</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" type="button" title="Toggle Light/Dark Theme">
+  <span class="theme-icon">🌔</span>
+  <span class="theme-label">Dark</span>
+</button>
+          <div id="auth-area" class="auth-area">
+        <div id="auth-area" class="auth-area">
+          <button type="button" id="open-auth-btn" class="btn btn-outline btn-sm">
+            <i class="fa-regular fa-user"></i>
+            <span>Login / Sign Up</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="live-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Live Bhopal Safety Network &bull; 24x7 Community Verified</span>
+          </div>
+
+          <h1 class="hero-title">
+            Don't Just Take the Fastest Route&mdash;<span class="text-gradient">Take the Safest One</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Navigate Bhopal with confidence using real-time street lighting data, 24x7 open shop
+            corridors, live GPS walk simulation, and instant community-verified hazard alerts.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#explore" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-route"></i>
+              <span>Find Safe Route Now</span>
+            </a>
+            <a href="#sos" class="btn btn-sos-ghost btn-lg">
+              <i class="fa-solid fa-tower-broadcast"></i>
+              <span>SOS &amp; Walk Timer</span>
+            </a>
+          </div>
+
+          <!-- Quick Live Safety Stats Bar -->
+          <div class="stats-bar glass-card" aria-label="Live Network Statistics">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-reports-count">4</span>
+              <span class="stat-label">Verified Spot Reports</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-landmarks-count">6</span>
+              <span class="stat-label">Bhopal Transit Hubs</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value text-emerald">9.1/10</span>
+              <span class="stat-label">Top Lit Corridor Score</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value text-cyan">24x7</span>
+              <span class="stat-label">Live GPS &amp; SOS Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-preview glass-card">
+          <div class="preview-header">
+            <span class="preview-tag">
+              <i class="fa-solid fa-bolt"></i> Default Active Corridor
+            </span>
+            <span class="status-pill status-safe">
+              <i class="fa-solid fa-circle-check"></i> Safest Route Active
+            </span>
+          </div>
+          <h2 class="preview-route-title">
+            Rani Kamlapati Station <i class="fa-solid fa-arrow-right-long"></i> LNCT Campus
+          </h2>
+          <p class="preview-desc">
+            Evaluates working streetlights, open midnight kiosks, security checkpoints, and recent
+            community reports across Raisen Road &amp; MP Nagar corridors.
+          </p>
+          <div class="preview-metrics">
+            <div class="preview-metric">
+              <span class="metric-label">Safest Score</span>
+              <span class="metric-val text-emerald" id="hero-safe-score">8.8 / 10</span>
+            </div>
+            <div class="preview-metric">
+              <span class="metric-label">Shortcut Risk</span>
+              <span class="metric-val text-red" id="hero-risk-score">4.2 / 10</span>
+            </div>
+            <div class="preview-metric">
+              <span class="metric-label">Custom Map Pins</span>
+              <span class="metric-val text-cyan" id="hero-pins-count">0</span>
+            </div>
+          </div>
+          <div class="preview-actions">
+            <a href="#explore" class="btn btn-outline btn-sm btn-full">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <span>Inspect Interactive Map &amp; Routes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Leaflet Map & Route Comparison (#explore) -->
+    <section id="explore" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-compass"></i> Interactive Lighting &amp; Route Engine
+          </span>
+          <h2 class="section-title">Explore Safe Routes Across Bhopal</h2>
+          <p class="section-subtitle">
+            Compare fastest vs. safest well-lit paths, switch Time of Day, use Live GPS, simulate a
+            walk, or click anywhere on the map to pin lighting conditions.
+          </p>
+        </div>
+
+        <!-- Route Planner Control Panel -->
+        <div class="glass-card controls-card">
+          <form id="route-form" class="route-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="start-select" class="form-label">
+                  <i class="fa-solid fa-location-dot text-cyan"></i> Start Location
+                </label>
+                <div class="select-with-btn">
+                  <select id="start-select" class="form-control">
+                    <option value="">Select Start Point...</option>
+                    <option value="Rani Kamlapati Station" selected>Rani Kamlapati Station</option>
+                    <option value="LNCT Campus">LNCT Campus</option>
+                    <option value="Raisen Road">Raisen Road</option>
+                    <option value="Anand Nagar">Anand Nagar</option>
+                    <option value="MP Nagar Zone-2">MP Nagar Zone-2</option>
+                    <option value="New Market">New Market</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="end-select" class="form-label">
+                  <i class="fa-solid fa-flag-checkered text-emerald"></i> Destination
+                </label>
+                <select id="end-select" class="form-control">
+                  <option value="">Select Destination...</option>
+                  <option value="Rani Kamlapati Station">Rani Kamlapati Station</option>
+                  <option value="LNCT Campus" selected>LNCT Campus</option>
+                  <option value="Raisen Road">Raisen Road</option>
+                  <option value="Anand Nagar">Anand Nagar</option>
+                  <option value="MP Nagar Zone-2">MP Nagar Zone-2</option>
+                  <option value="New Market">New Market</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">
+                  <i class="fa-regular fa-clock text-amber"></i> Time of Day
+                </span>
+                <div class="time-pills" role="group" aria-label="Time of Day">
+                  <button type="button" class="pill-btn" data-time="Morning">
+                    <i class="fa-solid fa-sun"></i> Morning
+                  </button>
+                  <button type="button" class="pill-btn active" data-time="Evening">
+                    <i class="fa-solid fa-cloud-sun"></i> Evening
+                  </button>
+                  <button type="button" class="pill-btn" data-time="Late Night">
+                    <i class="fa-solid fa-moon"></i> Late Night
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-toolbar">
+              <div class="toolbar-left">
+                <button type="submit" id="find-routes-btn" class="btn btn-primary">
+                  <i class="fa-solid fa-magnifying-glass-location"></i>
+                  <span>Analyze &amp; Compare Routes</span>
+                </button>
+                <button type="button" id="gps-btn" class="btn btn-cyan">
+                  <i class="fa-solid fa-crosshairs"></i>
+                  <span>Use My Live GPS Location</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <button type="button" id="simulate-walk-btn" class="btn btn-emerald-outline">
+                  <i class="fa-solid fa-person-walking"></i>
+                  <span>Simulate Safe Walk</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Validation & GPS Fallback Alerts -->
+            <div id="route-error-alert" class="inline-alert alert-danger hidden" role="alert">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span id="route-error-text"></span>
+            </div>
+
+            <div id="gps-fallback-alert" class="inline-alert alert-info hidden" role="status">
+              <i class="fa-solid fa-circle-info"></i>
+              <span id="gps-fallback-text"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Leaflet Map Wrapper -->
+        <div class="map-shell glass-card">
+          <div class="map-topbar">
+            <div class="map-hint">
+              <i class="fa-solid fa-hand-pointer text-cyan"></i>
+              <span>Tip: Click anywhere on the map to drop a community lighting or safety pin.</span>
+            </div>
+            <div id="walk-status-badge" class="walk-status-badge hidden">
+              <span class="pulse-dot cyan" aria-hidden="true"></span>
+              <span id="walk-status-text">Simulating Safe Walk...</span>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <div id="map" aria-label="Interactive Bhopal Safety Map"></div>
+
+            <!-- Floating Glass Map Legend -->
+            <div class="map-legend glass-card" aria-label="Route Legend">
+              <h3 class="legend-title">Route &amp; Pin Legend</h3>
+              <ul class="legend-list">
+                <li>
+                  <span class="legend-line line-green"></span>
+                  <span>Safest Well-Lit Route</span>
+                </li>
+                <li>
+                  <span class="legend-line line-amber"></span>
+                  <span>Balanced Route</span>
+                </li>
+                <li>
+                  <span class="legend-line line-red"></span>
+                  <span>Fastest / Low-Light Risk</span>
+                </li>
+                <li class="legend-divider"></li>
+                <li>
+                  <span class="legend-dot dot-green"></span>
+                  <span>Working Streetlight</span>
+                </li>
+                <li>
+                  <span class="legend-dot dot-red"></span>
+                  <span>Broken Light / Dark Zone</span>
+                </li>
+                <li>
+                  <span class="legend-dot dot-cyan"></span>
+                  <span>24x7 Shop / Guard / GPS</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Route Comparison Cards -->
+        <div class="routes-grid" id="route-cards-container" aria-live="polite">
+          <!-- Dynamically populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-layer-group"></i> Transparent Safety Intelligence
+          </span>
+          <h2 class="section-title">How SafeRoute Protects Every Step</h2>
+          <p class="section-subtitle">
+            Every route score is computed locally in real time from lighting coverage, time-of-day
+            risk penalties, active shops, and community-verified reports.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <article class="glass-card how-card">
+            <div class="how-icon icon-emerald">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3>1. Multi-Factor Lighting Score</h3>
+            <p>
+              Instead of optimizing purely for distance, SafeRoute compares three distinct paths and
+              penalizes dark shortcuts sharply during Evening and Late Night hours.
+            </p>
+          </article>
+
+          <article class="glass-card how-card">
+            <div class="how-icon icon-cyan">
+              <i class="fa-solid fa-users-viewfinder"></i>
+            </div>
+            <h3>2. Crowd &amp; Pin Verification</h3>
+            <p>
+              Bhopal commuters drop pins directly on the map and confirm reports. Reports with 2+
+              confirmations earn a <strong>Community Verified</strong> badge and adjust route tags.
+            </p>
+          </article>
+
+          <article class="glass-card how-card">
+            <div class="how-icon icon-red">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3>3. Countdown &amp; 1-Tap SOS</h3>
+            <p>
+              Start a Safe Walk timer before heading out. If you don't check in before 00:00, an
+              audio chime and instant WhatsApp/SMS SOS alert with GPS coordinates trigger automatically.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Reports, Click-on-Map Pinning & JSON Sync (#community) -->
+    <section id="community" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-bullhorn"></i> Crowdsourced Street Audit
+          </span>
+          <h2 class="section-title">Community Reports &amp; Safety Sync</h2>
+          <p class="section-subtitle">
+            Report broken streetlights, dark alleys, or 24x7 safe checkpoints. Confirm existing issues
+            to verify them or mark hazards as fixed once resolved.
+          </p>
+        </div>
+
+        <div class="community-layout">
+          <!-- Spot Reporter Form & JSON Backup -->
+          <div class="community-sidebar">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>
+                  <i class="fa-solid fa-pen-to-square text-emerald"></i> Community Spot Reporter
+                </h3>
+                <span class="badge-pill" id="reporter-auth-badge">Checking Session...</span>
+              </div>
+
+              <!-- Logged-out Gate -->
+              <div id="report-login-gate" class="login-gate hidden">
+                <p>
+                  Sign in or use <strong>Quick Demo Login</strong> to submit new community safety
+                  reports and update route hazard tags.
+                </p>
+                <button type="button" id="report-login-trigger" class="btn btn-primary btn-full">
+                  <i class="fa-solid fa-right-to-bracket"></i>
+                  <span>Login to Submit Report</span>
+                </button>
+              </div>
+
+              <!-- Logged-in Form -->
+              <form id="community-report-form" class="stack-form hidden" novalidate>
+                <div class="form-group">
+                  <label for="report-location" class="form-label">Location / Corridor</label>
+                  <select id="report-location" class="form-control">
+                    <option value="">Select Bhopal Location...</option>
+                    <option value="Raisen Road">Raisen Road</option>
+                    <option value="Anand Nagar">Anand Nagar</option>
+                    <option value="LNCT Campus">LNCT Campus</option>
+                    <option value="MP Nagar Zone-2">MP Nagar Zone-2</option>
+                    <option value="Rani Kamlapati Station">Rani Kamlapati Station</option>
+                    <option value="New Market">New Market</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="report-issue-type" class="form-label">Issue / Safety Type</label>
+                  <select id="report-issue-type" class="form-control">
+                    <option value="">Select Issue Type...</option>
+                    <option value="Broken Streetlight / Dark Zone">
+                      Broken Streetlight / Dark Zone
+                    </option>
+                    <option value="Working Streetlight">Working Streetlight</option>
+                    <option value="24x7 Safe Shop / Guard">24x7 Safe Shop / Guard</option>
+                    <option value="Isolated Stretch / Poor Visibility">
+                      Isolated Stretch / Poor Visibility
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="report-description" class="form-label">Description</label>
+                  <textarea
+                    id="report-description"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Describe street lighting, guard presence, or landmark details..."
+                  ></textarea>
+                </div>
+
+                <div id="report-form-error" class="inline-alert alert-danger hidden" role="alert">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span id="report-form-error-text"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Submit Verified Spot Report</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- JSON Export / Import Card -->
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>
+                  <i class="fa-solid fa-database text-cyan"></i> Safety Data Backup &amp; Sync
+                </h3>
+              </div>
+              <p class="panel-note">
+                Export all community reports, custom map pins, and trusted contacts as a portable
+                <code>.json</code> snapshot, or restore from a saved file.
+              </p>
+              <div class="sync-actions">
+                <button type="button" id="export-json-btn" class="btn btn-outline btn-full">
+                  <i class="fa-solid fa-file-export"></i>
+                  <span>Export Safety Data (JSON)</span>
+                </button>
+                <button type="button" id="import-json-btn" class="btn btn-cyan btn-full">
+                  <i class="fa-solid fa-file-import"></i>
+                  <span>Import Safety Data</span>
+                </button>
+                <input
+                  type="file"
+                  id="import-json-input"
+                  accept="application/json,.json"
+                  class="sr-only"
+                />
+              </div>
+              <div id="sync-status" class="inline-alert alert-info hidden" role="status">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="sync-status-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Community Feed -->
+          <div class="community-feed-col">
+            <div class="feed-header">
+              <div>
+                <h3>Live Community Feed</h3>
+                <p class="feed-sub" id="feed-summary-text">Loading Bhopal reports...</p>
+              </div>
+              <div class="feed-filter-pills" role="group" aria-label="Filter reports">
+                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="verified">Verified (2+)</button>
+                <button type="button" class="filter-pill" data-filter="fixed">Resolved</button>
+              </div>
+            </div>
+
+            <div id="community-feed-list" class="reports-grid">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe Walk Timer, Trusted Contacts, SOS & Trip Pass (#sos) -->
+    <section id="sos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow eyebrow-red">
+            <i class="fa-solid fa-kit-medical"></i> Emergency Response &amp; Check-In Hub
+          </span>
+          <h2 class="section-title">Safe Walk Timer &amp; Instant SOS Hub</h2>
+          <p class="section-subtitle">
+            Add trusted emergency contacts, arm your Safe Walk countdown timer, trigger 1-click
+            WhatsApp/SMS SOS alerts, or download a Trip Safety Pass.
+          </p>
+        </div>
+
+        <div class="sos-hub-grid">
+          <!-- Safe Walk Countdown & Instant SOS -->
+          <div class="glass-card sos-timer-card">
+            <div class="panel-header">
+              <h3>
+                <i class="fa-solid fa-stopwatch text-cyan"></i> Safe Walk Countdown Timer
+              </h3>
+              <span id="timer-state-pill" class="badge-pill">Standby</span>
+            </div>
+
+            <div class="timer-display-box">
+              <div class="timer-readout" id="timer-display">05:00</div>
+              <p class="timer-route-caption" id="timer-route-caption">
+                Active Route: Rani Kamlapati Station &rarr; LNCT Campus
+              </p>
+              <div class="timer-progress-track" aria-hidden="true">
+                <div class="timer-progress-fill" id="timer-progress-bar"></div>
+              </div>
+            </div>
+
+            <div class="timer-presets" role="group" aria-label="Select timer duration">
+              <button type="button" class="preset-btn" data-seconds="10">10 Seconds Demo</button>
+              <button type="button" class="preset-btn" data-seconds="60">1 Min</button>
+              <button type="button" class="preset-btn active" data-seconds="300">5 Mins</button>
+              <button type="button" class="preset-btn" data-seconds="900">15 Mins</button>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" id="start-timer-btn" class="btn btn-cyan">
+                <i class="fa-solid fa-play"></i>
+                <span>Start Safe Walk Timer</span>
+              </button>
+              <button type="button" id="checkin-safe-btn" class="btn btn-emerald">
+                <i class="fa-solid fa-shield-check"></i>
+                <span>I'm Safe &ndash; Check In</span>
+              </button>
+            </div>
+
+            <div class="sos-divider"></div>
+
+            <div class="instant-sos-box">
+              <button type="button" id="trigger-sos-btn" class="btn btn-sos btn-full">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Trigger Instant SOS</span>
+              </button>
+              <p class="sos-helper-text">
+                Plays an emergency audio chime and prepares a pre-filled WhatsApp &amp; SMS alert
+                with your live coordinates. Auto-triggers when the countdown reaches 00:00.
+              </p>
+            </div>
+
+            <div class="trip-pass-box">
+              <button type="button" id="download-pass-btn" class="btn btn-outline btn-full">
+                <i class="fa-solid fa-id-card"></i>
+                <span>Download Trip Safety Pass</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trusted Contacts Manager & Emergency Helplines -->
+          <div class="sos-right-col">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>
+                  <i class="fa-solid fa-address-book text-emerald"></i> Trusted Contacts (India)
+                </h3>
+                <span class="badge-pill" id="contacts-count-badge">0 Saved</span>
+              </div>
+
+              <form id="contact-form" class="stack-form" novalidate>
+                <div class="contact-inputs-row">
+                  <div class="form-group">
+                    <label for="contact-name" class="form-label">Contact Name</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      class="form-control"
+                      placeholder="e.g., Maa / Hostel Warden"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-phone" class="form-label">10-Digit Mobile</label>
+                    <input
+                      type="tel"
+                      id="contact-phone"
+                      class="form-control"
+                      maxlength="10"
+                      placeholder="9876543210"
+                    />
+                  </div>
+                </div>
+
+                <div id="contact-error" class="inline-alert alert-danger hidden" role="alert">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span id="contact-error-text"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  <i class="fa-solid fa-user-plus"></i>
+                  <span>Save Trusted Contact</span>
+                </button>
+              </form>
+
+              <ul id="trusted-contacts-list" class="contacts-list">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+
+            <!-- Emergency Helplines -->
+            <div class="helplines-grid">
+              <a href="tel:112" class="glass-card helpline-card">
+                <div class="helpline-icon">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                  <span class="helpline-number">112</span>
+                  <span class="helpline-title">National Emergency</span>
+                  <span class="helpline-sub">Police &bull; Fire &bull; Medical (24x7)</span>
+                </div>
+              </a>
+
+              <a href="tel:1090" class="glass-card helpline-card helpline-women">
+                <div class="helpline-icon">
+                  <i class="fa-solid fa-person-dress"></i>
+                </div>
+                <div>
+                  <span class="helpline-number">1090</span>
+                  <span class="helpline-title">Women Helpline</span>
+                  <span class="helpline-sub">Rapid Safety Assistance (24x7)</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <i class="fa-solid fa-shield-halved text-emerald"></i>
+        <span>SafeRoute &ndash; Community-Verified Safe Walk &amp; Lighting Navigator</span>
+      </div>
+      <p class="footer-credit">
+        Built by Sneha Tamrakar &bull; AICTE IDEA Lab Workshop, LNCT Bhopal
+      </p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card glass-card">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Welcome to SafeRoute</h2>
+        <p class="modal-sub">Verify spots, save trusted contacts, and sync your safety network.</p>
+      </div>
+
+      <!-- Quick Demo Login -->
+      <button type="button" id="quick-demo-login-btn" class="btn btn-emerald btn-full demo-login-btn">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Quick Demo Login (Guest Evaluator)</span>
+      </button>
+
+      <div class="auth-divider"><span>or continue with email</span></div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">
+          Login
+        </button>
+        <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="stack-form" novalidate>
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="sneha@lnct.ac.in" />
+        </div>
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Minimum 6 characters" />
+        </div>
+        <div id="login-error" class="inline-alert alert-danger hidden" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="login-error-text"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login to SafeRoute</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" class="stack-form hidden" novalidate>
+        <div class="form-group">
+          <label for="signup-name" class="form-label">Full Name</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="Sneha Tamrakar" />
+        </div>
+        <div class="form-group">
+          <label for="signup-email" class="form-label">Email Address</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signup-password" class="form-label">Password (min 6 chars)</label>
+          <input type="password" id="signup-password" class="form-control" placeholder="Create a strong password" />
+        </div>
+        <div id="signup-error" class="inline-alert alert-danger hidden" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="signup-error-text"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Breakdown Modal -->
+  <div id="score-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="score-modal-title">
+    <div class="modal-card glass-card">
+      <button type="button" class="modal-close" data-close-modal="score-modal" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="modal-header">
+        <span class="badge-pill" id="score-modal-badge">Route Breakdown</span>
+        <h2 id="score-modal-title">Safety Score Breakdown</h2>
+        <p class="modal-sub" id="score-modal-subtitle"></p>
+      </div>
+
+      <div id="score-breakdown-body" class="breakdown-list">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Click-on-Map Pinning Modal -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card glass-card">
+      <button type="button" class="modal-close" data-close-modal="pin-modal" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="modal-header">
+        <h2 id="pin-modal-title">Drop a Safety Pin on Map</h2>
+        <p class="modal-sub" id="pin-coords-label">Coordinates: --, --</p>
+      </div>
+
+      <form id="pin-form" class="stack-form" novalidate>
+        <div class="form-group">
+          <label for="pin-title" class="form-label">Pin Title</label>
+          <input type="text" id="pin-title" class="form-control" placeholder="e.g., Near Anand Nagar Bus Stop" />
+        </div>
+
+        <div class="form-group">
+          <label for="pin-category" class="form-label">Category</label>
+          <select id="pin-category" class="form-control">
+            <option value="">Choose Safety Category...</option>
+            <option value="Working Streetlight">Working Streetlight (Green Pin)</option>
+            <option value="Broken Streetlight / Dark Zone">
+              Broken Streetlight / Dark Zone (Red Pin)
+            </option>
+            <option value="24x7 Safe Shop / Guard">24x7 Safe Shop / Guard (Blue Pin)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pin-note" class="form-label">Safety Note</label>
+          <textarea
+            id="pin-note"
+            class="form-control"
+            rows="3"
+            placeholder="Share visibility, crowd, or security observations..."
+          ></textarea>
+        </div>
+
+        <div id="pin-error" class="inline-alert alert-danger hidden" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="pin-error-text"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-solid fa-map-pin"></i>
+          <span>Save Safety Pin</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Emergency SOS Modal -->
+  <div id="sos-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+    <div class="modal-card glass-card modal-sos">
+      <button type="button" class="modal-close" data-close-modal="sos-modal" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="modal-header">
+        <span class="badge-pill badge-red">
+          <i class="fa-solid fa-siren-on"></i> EMERGENCY SOS ACTIVE
+        </span>
+        <h2 id="sos-modal-title">Send Immediate Location Alert</h2>
+        <p class="modal-sub" id="sos-trigger-reason">
+          Alert ready with your active Bhopal route and live coordinate link.
+        </p>
+      </div>
+
+      <div class="sos-preview-box">
+        <label for="sos-message-preview" class="form-label">Pre-filled SOS Message</label>
+        <textarea id="sos-message-preview" class="form-control sos-textarea" rows="5" readonly></textarea>
+        <div class="sos-map-link-row">
+          <span>Google Maps Link:</span>
+          <a id="sos-maps-link" href="https://maps.google.com/?q=23.2512,77.5245" target="_blank" rel="noopener noreferrer">
+            Open Live Location Pin <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      <div id="sos-contact-selector-wrap" class="form-group">
+        <label for="sos-target-contact" class="form-label">Target Trusted Contact</label>
+        <select id="sos-target-contact" class="form-control"></select>
+        <p id="sos-no-contact-note" class="sos-fallback-note hidden">
+          No trusted contacts saved yet — buttons will open WhatsApp/SMS composer so you can pick a
+          recipient immediately.
+        </p>
+      </div>
+
+      <div class="sos-dispatch-buttons">
+        <a id="sos-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-full">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Send via WhatsApp</span>
+        </a>
+        <a id="sos-sms-btn" href="#" class="btn btn-cyan btn-full">
+          <i class="fa-solid fa-comment-sms"></i>
+          <span>Send via SMS</span>
+        </a>
+      </div>
+
+      <div class="sos-helpline-mini">
+        <a href="tel:112" class="btn btn-sos-outline btn-sm">
+          <i class="fa-solid fa-phone"></i> Call 112 (Emergency)
+        </a>
+        <a href="tel:1090" class="btn btn-sos-outline btn-sm">
+          <i class="fa-solid fa-phone"></i> Call 1090 (Women Helpline)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Leaflet.js CDN -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
