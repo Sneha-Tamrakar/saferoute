@@ -1,6 +1,6 @@
-# 🛡️ SafeRoute — Smart Safety Navigation Web App
+# 🛡️ SafeRoute — Smart Safety Navigation Website
 
-**SafeRoute** is a web-based personal safety and navigation application built during the 3-day **"Prompt to Product"** workshop at AICTE IDEA Lab, LNCT Bhopal. It helps commuters compare routes based on lighting/time of day and access quick emergency tools.
+**SafeRoute** is a web-based personal safety and navigation website built during the 3-day **"Prompt to Product"** workshop at AICTE IDEA Lab, LNCT Bhopal. It helps commuters compare routes based on lighting/time of day and access quick emergency tools.
 
 🔗 **Live Demo:** [saferoute-wine.vercel.app](https://saferoute-wine.vercel.app)
 
