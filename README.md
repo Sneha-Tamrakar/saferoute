@@ -9,6 +9,7 @@
 ## ✨ Key Features
 - **Time-Based Route Comparison:** Compare routes across **Morning, Evening, and Late Night** modes.
 - **Interactive Maps & Pins:** View routes and safety markers powered by Leaflet maps.
+- **Custom Location Search:** Search any Start or Destination location with instant dropdown and Live GPS sync.
 - **Emergency SOS & Helplines:** One-click WhatsApp/SMS SOS alerts, audio alerts, `Alt+S` SOS shortcut, and quick access to emergency helplines (`112`, `1090`).
 - **Safe Walk Timer & Trusted Contacts:** Track your trip with a safety timer and notify trusted contacts.
 - **Printable Trip Safety Pass:** Generate and print a trip safety pass before heading out.
@@ -19,7 +20,7 @@
 
 ## 🛠️ Tech Stack
 - **Frontend:** HTML5, CSS3, JavaScript
-- **Mapping:** Leaflet.js
+- **Mapping & Routing:** Leaflet.js, OpenStreetMap, OSRM Routing, Photon Geocoding
 - **Development & Tools:** VS Code, Antigravity IDE, GitHub
 - **Deployment:** Vercel
 
@@ -34,5 +35,6 @@
 
 ## 🚀 How to Run Locally
 1. Clone this repository:
-   ```bash
-   git clone [https://github.com/Sneha-Tamrakar/saferoute.git](https://github.com/Sneha-Tamrakar/saferoute.git)
+```bash
+git clone https://github.com/Sneha-Tamrakar/saferoute.git
+```
