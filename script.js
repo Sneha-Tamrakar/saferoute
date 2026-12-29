@@ -130,21 +130,24 @@
   };
  // --- Unified Custom Geocoding Search (Photon / OpenStreetMap) ---
   async function searchLocationWithPhoton(query) {
-    const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`;
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Search service unavailable');
     const data = await res.json();
-    if (!data.features || data.features.length === 0) return null;
+    if (!data || data.length === 0) return null;
 
-    const feature = data.features[0];
-    const [lon, lat] = feature.geometry.coordinates;
-    const props = feature.properties;
-    const shortName = [props.name, props.city || props.state].filter(Boolean).join(', ');
+    const place = data[0];
+    const shortName = place.display_name.split(',').slice(0, 2).join(',').trim();
     return {
-      coords: [lat, lon],
+      coords: [parseFloat(place.lat), parseFloat(place.lon)],
       name: shortName || query
     };
+  } catch (err) {
+    console.error('Location search failed:', err);
+    return null;
   }
+}
 
   async function searchCustomPlace(type) {
     const isStart = type === 'start';
