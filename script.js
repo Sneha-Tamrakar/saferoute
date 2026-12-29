@@ -128,6 +128,98 @@
     timerInterval: null,
     timerRunning: false
   };
+ // --- Unified Custom Geocoding Search (Photon / OpenStreetMap) ---
+  async function searchLocationWithPhoton(query) {
+    const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Search service unavailable');
+    const data = await res.json();
+    if (!data.features || data.features.length === 0) return null;
+
+    const feature = data.features[0];
+    const [lon, lat] = feature.geometry.coordinates;
+    const props = feature.properties;
+    const shortName = [props.name, props.city || props.state].filter(Boolean).join(', ');
+    return {
+      coords: [lat, lon],
+      name: shortName || query
+    };
+  }
+
+  async function searchCustomPlace(type) {
+    const isStart = type === 'start';
+    const input = document.getElementById(isStart ? 'customStartInput' : 'customDestInput');
+    const btn = document.getElementById(isStart ? 'searchStartBtn' : 'searchDestBtn');
+    const selectEl = document.getElementById(isStart ? 'start-select' : 'end-select');
+
+    const query = input ? input.value.trim() : '';
+    if (!query) {
+      showToast(`Please type a ${isStart ? 'start' : 'destination'} location first.`, 'info');
+      return;
+    }
+
+    const originalText = btn ? btn.textContent : 'Search';
+    if (btn) {
+      btn.textContent = '...';
+      btn.disabled = true;
+    }
+
+    try {
+      const result = await searchLocationWithPhoton(query);
+      if (!result) {
+        showToast('Location not found. Try adding the city name.', 'danger');
+        return;
+      }
+
+      if (isStart) {
+        state.activeStartCoords = result.coords;
+        state.activeStartName = result.name;
+      } else {
+        state.activeEndCoords = result.coords;
+        state.activeEndName = result.name;
+      }
+
+      // Sync dropdown so there is no confusion
+      if (selectEl) selectEl.value = '';
+
+      await renderRoutesOnMapAndCards();
+      showToast(`${isStart ? 'Start' : 'Destination'} set to ${result.name}`, 'success');
+    } catch (err) {
+      console.error('Search error:', err);
+      showToast('Search failed: ' + err.message, 'danger');
+    } finally {
+      if (btn) {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+  }
+
+  function setupCustomSearchBars() {
+    const destBtn = document.getElementById('searchDestBtn');
+    const destInput = document.getElementById('customDestInput');
+    if (destBtn) destBtn.addEventListener('click', () => searchCustomPlace('end'));
+    if (destInput) {
+      destInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchCustomPlace('end');
+        }
+      });
+    }
+
+    const startBtn = document.getElementById('searchStartBtn');
+    const startInput = document.getElementById('customStartInput');
+    if (startBtn) startBtn.addEventListener('click', () => searchCustomPlace('start'));
+    if (startInput) {
+      startInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchCustomPlace('start');
+        }
+      });
+    }
+  }
 
   /* ------------------------------------------------------------------------
      DOM Helpers & Escape HTML
@@ -535,11 +627,17 @@
         r.issueType.includes('Working Streetlight') ||
         r.issueType.includes('24x7 Safe Shop')
     );
+    // Distance-aware pin check: sirf route ke 2.5 km ke andar wale pins count honge
+    const midLat = (state.activeStartCoords[0] + state.activeEndCoords[0]) / 2;
+    const midLng = (state.activeStartCoords[1] + state.activeEndCoords[1]) / 2;
+    const nearbyPins = state.pins.filter(
+      (p) => haversineKm([p.lat, p.lng], [midLat, midLng]) <= 2.5
+    );
 
-    const activeDarkPins = state.pins.filter(
+    const activeDarkPins = nearbyPins.filter(
       (p) => !p.fixed && p.category.includes('Broken Streetlight')
     );
-    const positivePins = state.pins.filter(
+    const positivePins = nearbyPins.filter(
       (p) => p.fixed || !p.category.includes('Broken Streetlight')
     );
 
@@ -547,7 +645,7 @@
       darkCount: activeDarkReports.length + Math.min(activeDarkPins.length, 2),
       positiveCount: positiveReports.length + Math.min(positivePins.length, 2),
       hasVerifiedReport: relevantReports.some((r) => r.confirmations >= 2),
-      hasResolvedFix: relevantReports.some((r) => r.fixed) || state.pins.some((p) => p.fixed),
+      hasResolvedFix: relevantReports.some((r) => r.fixed) || nearbyPins.some((p) => p.fixed),
       hasGuardReport: relevantReports.some((r) => r.issueType.includes('Guard'))
     };
   }
@@ -569,7 +667,9 @@
     const clampScore = (val) => Math.max(1.2, Math.min(9.9, Number(val.toFixed(1))));
 
     // 1. Safest Well-Lit Route (Green)
-    const greenLighting = clampScore(9.4 + reportPosBoost - (time === 'Late Night' ? 0.4 : 0.1));
+    const greenLighting = clampScore(
+      9.4 + reportPosBoost - reportRiskDrag * 0.45 - (time === 'Late Night' ? 0.4 : 0.1)
+    );
     const greenCrowd = clampScore(time === 'Morning' ? 9.1 : time === 'Evening' ? 8.8 : 7.8);
     const greenShops = clampScore(9.2 + (community.hasGuardReport ? 0.4 : 0));
     const greenScore = clampScore(
@@ -589,7 +689,7 @@
     }
 
     // 2. Balanced Route (Amber)
-    const yellowLighting = clampScore(7.5 - reportRiskDrag * 0.6 - (time === 'Late Night' ? 1.4 : 0.3));
+    const yellowLighting = clampScore(7.5 + reportPosBoost * 0.6 - reportRiskDrag * 0.6 - (time === 'Late Night' ? 1.4 : time === 'Evening' ? 0.6 : 0.1));
     const yellowCrowd = clampScore(time === 'Morning' ? 8.2 : time === 'Evening' ? 7.0 : 4.9);
     const yellowShops = clampScore(time === 'Late Night' ? 5.2 : 7.4);
     const yellowScore = clampScore(
@@ -605,7 +705,7 @@
     }
 
     // 3. Fastest / Low-Light Shortcut (Red)
-    const redLighting = clampScore(5.8 - reportRiskDrag - (time === 'Late Night' ? 2.6 : time === 'Evening' ? 1.2 : 0.2));
+    const redLighting = clampScore(5.8 + reportPosBoost * 0.4 - reportRiskDrag - (time === 'Late Night' ? 2.6 : time === 'Evening' ? 1.2 : 0.2));
     const redCrowd = clampScore(time === 'Morning' ? 6.5 : time === 'Evening' ? 4.4 : 2.1);
     const redShops = clampScore(time === 'Late Night' ? 2.0 : 4.6);
     const redScore = clampScore(
@@ -693,35 +793,103 @@
       }
     ];
   }
+  async function fetchOSRMWalkRoutes(startCoords, endCoords) {
+    try {
+      const url = `https://router.project-osrm.org/route/v1/foot/${startCoords[1]},${startCoords[0]};${endCoords[1]},${endCoords[0]}?overview=full&geometries=geojson&alternatives=true`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('OSRM response not ok');
+      const data = await res.json();
+      if (data.code !== 'Ok' || !data.routes || !data.routes.length) {
+        throw new Error('No road route found');
+      }
+      // GeoJSON is [lng, lat], Leaflet needs [lat, lng]
+      return data.routes.map((r) =>
+        r.geometry.coordinates.map(([lng, lat]) => [lat, lng])
+      );
+    } catch (err) {
+      console.warn('OSRM fallback used:', err.message);
+      return [];
+    }
+  }
+  async function fetchOSRMViaPoint(startCoords, midCoords, endCoords) {
+    try {
+      const url = `https://router.project-osrm.org/route/v1/foot/${startCoords[1]},${startCoords[0]};${midCoords[1]},${midCoords[0]};${endCoords[1]},${endCoords[0]}?overview=full&geometries=geojson`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('OSRM via-point failed');
+      const data = await res.json();
+      if (data.code !== 'Ok' || !data.routes || !data.routes.length) {
+        throw new Error('No via-point route');
+      }
+      return data.routes[0].geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+    } catch (err) {
+      return null;
+    }
+  }
 
-  function renderRoutesOnMapAndCards() {
+  async function renderRoutesOnMapAndCards() {
     stopWalkSimulation(false);
     state.routeLayerGroup.clearLayers();
+
+    const start = state.activeStartCoords;
+    const end = state.activeEndCoords;
 
     const routes = computeRoutes(
       state.activeStartName,
       state.activeEndName,
-      state.activeStartCoords,
-      state.activeEndCoords
+      start,
+      end
     );
     state.activeRoutes = routes;
 
+    const safestRoute = routes.find((r) => r.id === 'safest');
+    const balancedRoute = routes.find((r) => r.id === 'balanced');
+    const riskyRoute = routes.find((r) => r.id === 'risky' || r.id === 'fastest');
+
+    // Fetch real road alternatives first (prevents dead-end / lake offsets)
+    // Fetch primary real-road route + 2 distinct real-road alternatives via perpendicular midpoints
+    const midLat = (start[0] + end[0]) / 2;
+    const midLng = (start[1] + end[1]) / 2;
+    const dLat = end[0] - start[0];
+    const dLng = end[1] - start[1];
+    const len = Math.hypot(dLat, dLng) || 0.001;
+    const perpLat = -dLng / len;
+    const perpLng = dLat / len;
+    const offset = Math.min(Math.max(len * 0.18, 0.004), 0.015);
+
+    const [osrmRoutes, altLeft, altRight] = await Promise.all([
+      fetchOSRMWalkRoutes(start, end),
+      fetchOSRMViaPoint(start, [midLat + perpLat * offset, midLng + perpLng * offset], end),
+      fetchOSRMViaPoint(start, [midLat - perpLat * offset, midLng - perpLng * offset], end)
+    ]);
+
+    if (safestRoute && osrmRoutes[0]) {
+      safestRoute.coords = osrmRoutes[0];
+    }
+    if (balancedRoute) {
+      balancedRoute.coords = osrmRoutes[1] || altLeft || buildCurvedWaypoints(start, end, 0.22, 18);
+    }
+    if (riskyRoute) {
+      riskyRoute.coords = osrmRoutes[2] || altRight || buildCurvedWaypoints(start, end, -0.22, 18);
+    }
+
+    // Ensure EVERY route starts exactly at Start pin and ends exactly at End pin
+    routes.forEach((route) => {
+      if (route.coords && route.coords.length >= 2) {
+        route.coords[0] = start;
+        route.coords[route.coords.length - 1] = end;
+      }
+    });
+
     // Draw polylines in reverse order so Safest Green stays crisp on top
     [...routes].reverse().forEach((route) => {
-    const coords =
-      route.id === 'risky'
-        ? route.coords.map((pt, i, arr) =>
-            i === 0 || i === arr.length - 1 ? pt : [pt[0] - 0.006, pt[1] + 0.004]
-          )
-        : route.coords;
-
-    const polyline = L.polyline(coords, {
-      color: route.color,
-      weight: route.id === 'safest' ? 6 : 5,
-      opacity: route.id === 'safest' ? 0.94 : 0.95,
-      dashArray: route.id === 'risky' ? '10, 8' : null,
-      lineJoin: 'round'
-    }).addTo(state.routeLayerGroup);
+      const polyline = L.polyline(route.coords, {
+        color: route.color,
+        weight: route.id === 'safest' ? 6 : 4,
+        opacity: route.id === 'safest' ? 1 : 0.9,
+        dashArray : route.id === 'risky' ? '8,8' : route.id === 'balanced' ? '12,6' : null,
+        lineJoin: 'round',
+        lineCap: 'round'
+      }).addTo(state.routeLayerGroup);
 
       polyline.bindPopup(`
         <div class="popup-title">${escapeHTML(route.name)}</div>
@@ -733,18 +901,18 @@
     const startIcon = L.divIcon({
       className: '',
       html: `<div class="endpoint-badge endpoint-start">Start: ${escapeHTML(state.activeStartName)}</div>`,
-      iconSize: [140, 26],
-      iconAnchor: [70, 32]
+      iconSize: [160, 26],
+      iconAnchor: [80, 32]
     });
     const endIcon = L.divIcon({
       className: '',
       html: `<div class="endpoint-badge endpoint-end">End: ${escapeHTML(state.activeEndName)}</div>`,
-      iconSize: [140, 26],
-      iconAnchor: [70, -6]
+      iconSize: [160, 26],
+      iconAnchor: [80, -6]
     });
 
-    L.marker(state.activeStartCoords, { icon: startIcon }).addTo(state.routeLayerGroup);
-    L.marker(state.activeEndCoords, { icon: endIcon }).addTo(state.routeLayerGroup);
+    L.marker(start, { icon: startIcon }).addTo(state.routeLayerGroup);
+    L.marker(end, { icon: endIcon }).addTo(state.routeLayerGroup);
 
     const bounds = L.latLngBounds(routes.flatMap((r) => r.coords));
     state.map.fitBounds(bounds, { padding: [45, 45] });
@@ -881,6 +1049,14 @@
     const routeForm = $('route-form');
     const startSelect = $('start-select');
     const endSelect = $('end-select');
+    startSelect.addEventListener('change', () => {
+      const inp = $('customStartInput');
+      if (inp) inp.value = '';
+    });
+    endSelect.addEventListener('change', () => {
+      const inp = $('customDestInput');
+      if (inp) inp.value = '';
+    });
 
     // Time of Day toggle pills
     document.querySelectorAll('.pill-btn').forEach((pill) => {
@@ -895,55 +1071,68 @@
       });
     });
 
-    // Strict Edge-Case Validation on Submit
-    routeForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      hideInlineAlert('route-error-alert');
+    // Smart Submit: Dropdown, Search Bar, Live GPS ya koi bhi mix!
+ routeForm.addEventListener('submit', async (e) => {
+   e.preventDefault();
+   hideInlineAlert('route-error-alert');
 
-      const startVal = startSelect.value;
-      const endVal = endSelect.value;
+   const startVal = startSelect.value;
+   const endVal = endSelect.value;
+   const customStartText = ($('customStartInput')?.value || '').trim();
+   const customEndText = ($('customDestInput')?.value || '').trim();
 
-      if (!startVal || !endVal) {
-        showInlineAlert(
-          'route-error-alert',
-          'route-error-text',
-          'Please select both a Start Location and a Destination before analyzing routes.'
-        );
+   // 1. Start Location check (Search Bar PEHLE -> GPS -> Dropdown)
+      if (customStartText) {
+        const res = await searchLocationWithPhoton(customStartText);
+        if (!res) {
+          showInlineAlert('route-error-alert', 'route-error-text', 'Start location not found. Try adding city name.');
+          return;
+        }
+        state.activeStartName = res.name;
+        state.activeStartCoords = res.coords;
+        if (startSelect) startSelect.value = '';
+      } else if (startVal === '__LIVE_GPS__' && state.liveGPS) {
+        state.activeStartName = 'Your Live GPS';
+        state.activeStartCoords = [state.liveGPS.lat, state.liveGPS.lng];
+      } else if (startVal && LANDMARKS[startVal]) {
+        state.activeStartName = startVal;
+        state.activeStartCoords = LANDMARKS[startVal];
+      } else {
+        showInlineAlert('route-error-alert', 'route-error-text', 'Please select or search a Start Location.');
         return;
       }
 
-      if (startVal === endVal) {
-        showInlineAlert(
-          'route-error-alert',
-          'route-error-text',
-          'Start Location and Destination cannot be identical. Please choose two different points.'
-        );
+      // 2. Destination check (Search Bar PEHLE -> Dropdown)
+      if (customEndText) {
+        const res = await searchLocationWithPhoton(customEndText);
+        if (!res) {
+          showInlineAlert('route-error-alert', 'route-error-text', 'Destination not found. Try adding city name.');
+          return;
+        }
+        state.activeEndName = res.name;
+        state.activeEndCoords = res.coords;
+        if (endSelect) endSelect.value = '';
+      } else if (endVal && LANDMARKS[endVal]) {
+        state.activeEndName = endVal;
+        state.activeEndCoords = LANDMARKS[endVal];
+      } else {
+        showInlineAlert('route-error-alert', 'route-error-text', 'Please select or search a Destination.');
         return;
       }
 
-      const startCoords =
-        startVal === '__LIVE_GPS__' && state.liveGPS
-          ? [state.liveGPS.lat, state.liveGPS.lng]
-          : LANDMARKS[startVal];
-      const endCoords = LANDMARKS[endVal];
+   // 3. Same location check
+   if (state.activeStartName === state.activeEndName) {
+     showInlineAlert(
+       'route-error-alert',
+       'route-error-text',
+       'Start Location and Destination cannot be identical. Please choose two different points.'
+     );
+     return;
+   }
 
-      if (!startCoords || !endCoords) {
-        showInlineAlert(
-          'route-error-alert',
-          'route-error-text',
-          'Selected coordinates could not be resolved. Please re-select your route points.'
-        );
-        return;
-      }
-
-      state.activeStartName = startVal === '__LIVE_GPS__' ? 'Your Live GPS' : startVal;
-      state.activeEndName = endVal;
-      state.activeStartCoords = startCoords;
-      state.activeEndCoords = endCoords;
-
-      renderRoutesOnMapAndCards();
-      showToast(`Routes updated for ${state.selectedTime}.`, 'success');
-    });
+   await renderRoutesOnMapAndCards();
+   showToast(`Routes updated for ${state.selectedTime}.`, 'success');
+ });
 
     // Live GPS Location Button
     $('gps-btn').addEventListener('click', () => {
@@ -1004,10 +1193,22 @@
             endSelect.value = 'LNCT Campus';
           }
 
+          const distFromBhopal = haversineKm([lat, lng], LANDMARKS['LNCT Campus']);
+
+          if (distFromBhopal > 30) {
+            state.activeStartName = 'Your Live GPS';
+            state.activeStartCoords = [lat, lng];
+            state.map.setView([lat, lng], 14);
+            showToast('Live GPS detected! Tap anywhere on the map to pin your safety spot or route nearby.', 'success');
+            return;
+          }
           state.activeStartName = 'Your Live GPS';
+        state.activeStartCoords = [lat, lng];
+        const customVal = document.getElementById('customDestInput')?.value.trim();
+        if (!customVal) {
           state.activeEndName = endSelect.value;
-          state.activeStartCoords = [lat, lng];
           state.activeEndCoords = LANDMARKS[endSelect.value] || LANDMARKS['LNCT Campus'];
+        }
 
           renderRoutesOnMapAndCards();
           showToast('Live GPS lock acquired! Routing from your current location.', 'success');
@@ -1018,14 +1219,14 @@
 
           const reason =
             err.code === 1
-              ? 'Location permission was denied.'
+              ? 'Browser location permission is turned off.'
               : 'Live GPS signal is unavailable right now.';
           showInlineAlert(
             'gps-fallback-alert',
             'gps-fallback-text',
-            `${reason} Falling back gracefully to Bhopal landmark routing (Rani Kamlapati Station → LNCT Campus).`
+            `${reason} Please allow Location in your browser settings, or continue with our demo city landmarks.`
           );
-          showToast('GPS permission denied — using Bhopal landmarks.', 'info');
+          showToast('Location off — allow browser GPS or use city landmarks.', 'info');
         },
         { enableHighAccuracy: true, timeout: 9000, maximumAge: 10000 }
       );
@@ -1626,12 +1827,14 @@
   }
 
   function buildSOSPayload() {
-    const coords = state.liveGPS
+    const usingLive = Boolean(state.liveGPS);
+    const coords = usingLive
       ? [state.liveGPS.lat, state.liveGPS.lng]
-      : state.activeEndCoords || [23.2512, 77.5245];
+      : state.activeStartCoords || [23.2290, 77.4385];
     const lat = Number(coords[0]).toFixed(5);
     const lng = Number(coords[1]).toFixed(5);
     const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+    const pinLabel = usingLive ? 'Live Location Pin' : 'Planned Start Point Pin';
 
     const safest = state.activeRoutes.find((r) => r.id === 'safest');
     const scoreText = safest ? `${safest.score}/10` : '8.8/10';
@@ -1641,13 +1844,12 @@
       `SOS ALERT from ${traveler} via SafeRoute!`,
       `Route: ${state.activeStartName} -> ${state.activeEndName} (${state.selectedTime})`,
       `Safest Route Score: ${scoreText}`,
-      `Live Location Pin: ${mapsLink}`,
+      `${pinLabel}: ${mapsLink}`,
       `Please check on me immediately.`
     ].join('\n');
 
     return { text, mapsLink };
   }
-
   function updateSOSDispatchLinks(messageText) {
     const select = $('sos-target-contact');
     const phone = select ? select.value : '';
@@ -1918,6 +2120,7 @@
     setupAuth();
     initMap();
     setupRouteControls();
+    setupCustomSearchBars();
     setupWalkSimulationButton();
     setupPinModal();
     setupCommunitySection();
