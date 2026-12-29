@@ -34,7 +34,7 @@
 ---
 
 ## 🚀 How to Run Locally
-1. Clone this repository:
+1. Clone this repository:-
 ```bash
 git clone https://github.com/Sneha-Tamrakar/saferoute.git
 ```
